@@ -70,6 +70,10 @@ supply one, `adr` won't hand a testless code-change ADR to `orchestrate`.
 - If your repo has no ADR practice yet, it will ask before creating any folder/index.
 
 ## Requirements
+- **Claude Code** — https://claude.com/claude-code
 - The sibling **`orchestrate`** skill (for the shared rubric self-check). Without it, `adr` still writes
   a well-formed ADR but warns it can't guarantee orchestrate-readiness.
-- `python3` and `git` (for the read-only repo/ledger discovery script).
+- **`python3`** (https://www.python.org) and **`git`** (https://git-scm.com) — for the read-only
+  repo/ledger discovery script.
+- **CodeGraph** (`codegraph`) — *optional*, https://www.npmjs.com/package/@colbymchenry/codegraph. Used
+  for higher-fidelity code grounding when your repo has a `.codegraph/` index; falls back to `grep`/`glob`.

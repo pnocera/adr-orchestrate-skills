@@ -74,4 +74,6 @@ codex_session.sh start                       # pre-open this folder's reusable Q
 - If a launch dies at startup, retrying is safe (it refuses to overwrite an existing review file).
 
 ## Requirements
-- **`wezterm`** (the GUI terminal the Codex TUI runs in) and the **`codex`** CLI on your PATH.
+- **Claude Code** — https://claude.com/claude-code
+- **WezTerm** (`wezterm`, the GUI terminal the Codex TUI runs in) — https://wezterm.org
+- The **Codex** CLI (`codex`, on your PATH) — https://github.com/openai/codex

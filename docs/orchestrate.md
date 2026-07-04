@@ -61,5 +61,8 @@ not code it writes.
 - If the panel keeps looping, it will escalate to you with the unresolved log rather than churn forever.
 
 ## Requirements
-- Claude Code's **Workflow** tool (multi-agent orchestration).
-- The **`codex-review`** skill + **`wezterm`** + **`codex`** CLI (for the critique panel).
+- **Claude Code** and its **Workflow** tool (multi-agent orchestration) — https://claude.com/claude-code
+- The **`codex-review`** skill (bundled), the **`codex`** CLI (https://github.com/openai/codex), and
+  **WezTerm** (https://wezterm.org) — for the critique panel.
+- **CodeGraph** (`codegraph`) — *optional*, https://www.npmjs.com/package/@colbymchenry/codegraph. Used
+  for higher-fidelity code grounding when a `.codegraph/` index exists; falls back to `grep`/`glob`.

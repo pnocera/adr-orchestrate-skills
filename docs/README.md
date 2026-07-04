@@ -19,11 +19,21 @@ your decision ──▶ [ adr ] ──▶ a well-specified ADR ──▶ [ orche
                                                           [ codex-review ] ◀───┘
 ```
 
+## Requirements
+
+| Tool | Needed for | Reference |
+|---|---|---|
+| **Claude Code** | running all three skills (`orchestrate` uses its **Workflow** tool) | https://claude.com/claude-code |
+| **Codex** CLI (`codex`) | `codex-review`, and `orchestrate`'s critique panel | https://github.com/openai/codex |
+| **WezTerm** (`wezterm`) | the GUI terminal the Codex sessions run in | https://wezterm.org |
+| **CodeGraph** (`codegraph`) — *optional* | higher-fidelity code grounding; falls back to `grep`/`glob` when absent | https://www.npmjs.com/package/@colbymchenry/codegraph |
+| **`python3`**, **`git`** | `adr`'s read-only discovery script | https://www.python.org · https://git-scm.com |
+
 ## Install
 
 Copy the three skill folders to `~/.claude/skills/` as siblings (see the repo
-[README](../README.md#installing--deploying)). Claude Code discovers them automatically; invoke by
-intent ("write an ADR for…", "plan this ADR…", "have Codex review this") or by name.
+[README](../README.md#install)). Claude Code discovers them automatically; invoke by intent ("write an
+ADR for…", "plan this ADR…", "have Codex review this") or by name.
 
 ## Which skill do I reach for?
 

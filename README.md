@@ -67,9 +67,17 @@ cp -r skills/codex-review ~/.claude/skills/codex-review   # skip if already inst
 Claude Code discovers them automatically; invoke by intent ("write an ADR for…", "plan this ADR…",
 "have Codex review this") or by name.
 
-**Requirements:** Claude Code (with the **Workflow** tool for `orchestrate`); **`wezterm`** + the
-**`codex`** CLI for the `codex-review` panel; **`python3`** + **`git`** for `adr`'s discovery script.
-See [`docs/`](./docs/README.md) for per-skill details.
+## Requirements
+
+| Tool | Needed for | Reference |
+|---|---|---|
+| **Claude Code** | running all three skills (`orchestrate` uses its **Workflow** tool) | https://claude.com/claude-code |
+| **Codex** CLI (`codex`) | `codex-review`, and `orchestrate`'s critique panel | https://github.com/openai/codex |
+| **WezTerm** (`wezterm`) | the GUI terminal the Codex sessions run in | https://wezterm.org |
+| **CodeGraph** (`codegraph`) — *optional* | higher-fidelity code grounding for `adr`/`orchestrate`; both fall back to `grep`/`glob` when absent | https://www.npmjs.com/package/@colbymchenry/codegraph |
+
+Also needed by `adr`'s read-only discovery script: **`python3`** (https://www.python.org) and **`git`**
+(https://git-scm.com). See [`docs/`](./docs/README.md) for per-skill details.
 
 ## Tests
 
