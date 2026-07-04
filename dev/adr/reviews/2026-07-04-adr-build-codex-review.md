@@ -1,0 +1,21 @@
+# Review: adr build + orchestrate rubric coordination
+
+## Findings
+
+- BLOCKER [scripts/discover-adr-convention.sh:20](../scripts/discover-adr-convention.sh:20): `has_codegraph` walks every ancestor looking for `.codegraph`, so it reports true for repos that are not actually indexed. In this checkout, `bash scripts/discover-adr-convention.sh /home/pierre/Tools/orchestration/skills/adr` returns `"has_codegraph": true` even though neither the skill directory nor `/home/pierre/Tools/orchestration` has `.codegraph`; it is picking up `/home/pierre/.codegraph`. The conductor will then prefer CodeGraph for unrelated/non-indexed repos and may ground an ADR in the wrong index. Fix: because the script is passed `REPO_ROOT`, check only `root/.codegraph`; if subdirectory support is needed, first resolve the VCS root and check only that root. Do not climb arbitrary ancestors outside the target repo.
+
+- BLOCKER [/home/pierre/Tools/orchestration/skills/orchestrate/tests/rubric-drift.sh:51](../../orchestrate/tests/rubric-drift.sh:51): the drift test does not assert the generated sentinel regions are byte-identical, despite the design requiring that. `between()` returns only lines that start with `- ` and ignores all other non-empty content inside the sentinel region. A real gate divergence such as adding `Also require at least one automated test` inside `RUBRIC_GATE` would pass if it is not a bullet line, while the workflow prompt would score against the extra rule. Fix: extract each sentinel region, normalize only known wrapper indentation/string syntax, reject any unexpected non-empty line, and compare the whole normalized region to `expected.join("\n")`. Also assert exactly one begin/end pair per file and keep a check that `gatePrompt` interpolates `RUBRIC_GATE`.
+
+- WARN [references/adr-template.md:21](../references/adr-template.md:21): `adr` still carries local rubric derivatives in its reference docs. The template restates Phase-0 pass-condition language for goal/scope/out-of-scope/constraints/acceptance criteria, and [references/verification-modes.md:7](../references/verification-modes.md:7) characterizes the acceptance-criteria dimension. That violates the "no drift-prone copy anywhere, including adr reference docs" contract even though the conductor says it reads the JSON at runtime. Fix: remove the parenthetical "satisfies the ... dimension" / copied pass-condition wording from `adr` docs, keep only ADR-shape guidance, and have `SKILL.md` say any rubric mapping/check text must be loaded from `orchestrate/references/spec-quality.md` at runtime.
+
+- WARN [scripts/discover-adr-convention.sh:90](../scripts/discover-adr-convention.sh:90): `summary_excerpt` is not the "first heading + first sentence" promised by the design. It uses the first non-heading, non-empty line, so ADRs following this skill's own template will summarize as title plus `- Status: proposed` or another metadata/front-matter line. That weakens overlap detection before the conductor decides which full ADRs to read. Fix: skip YAML front matter, status/date/related/supersedes metadata, comments, and blank lines; prefer the first prose sentence under `## Context`, then fall back to the first prose paragraph elsewhere.
+
+- WARN [scripts/discover-adr-convention.sh:48](../scripts/discover-adr-convention.sh:48): numbering discovery ignores single-digit ADR ledgers because `NUM_RE` requires at least two digits. A repo with `1-use-postgres.md` will be treated as having no numbered ADRs and the next ADR will be emitted as `0001`, conflicting with the discovered convention and possibly the existing decision. Fix: allow `\d+`, derive padding from observed filenames, and use an unpadded or width-1 format when the ledger uses single-digit numbers.
+
+## Verified
+
+- `bash /home/pierre/Tools/orchestration/skills/orchestrate/tests/rubric-drift.sh` currently reports OK for the checked-in JSON/doc/workflow bullet lines.
+- `bash -n scripts/discover-adr-convention.sh` passes.
+- The handoff text in [SKILL.md:110](../SKILL.md:110) correctly routes code-change ADRs through the `orchestrate` skill/conductor and explicitly forbids calling `orchestrate.workflow.js` directly.
+
+VERDICT: FIXES_REQUIRED

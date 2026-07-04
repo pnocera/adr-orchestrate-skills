@@ -1,0 +1,11 @@
+# Codex helper runtime artifacts (raw pane logs / completion markers)
+*.codex-log.txt
+*.done
+
+# orchestrate runtime provenance snapshots (generated under <workdir>/reviews/ at run time)
+*.patch
+*.untracked.tgz
+*.state.json
+
+# OS / editor cruft
+.DS_Store
